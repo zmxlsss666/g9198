@@ -1,0 +1,16 @@
+# TWRP/OrangeFox fstab for SM-G9198 (philippe)
+# Partition names come from stock recovery.fstab; /dev/block/bootdevice is
+# created by init.recovery.qcom.rc (soc.0 path on 3.10).
+
+/boot       emmc    /dev/block/bootdevice/by-name/boot      flags=display="Boot";backup=1
+/recovery   emmc    /dev/block/bootdevice/by-name/recovery  flags=display="Recovery";backup=1
+/system     ext4    /dev/block/bootdevice/by-name/system    flags=display="System";backup=1;wipeingui
+/data       ext4    /dev/block/bootdevice/by-name/userdata  flags=display="Data";encryptable=footer;length=-16384;wipeingui;andsec
+/cache      ext4    /dev/block/bootdevice/by-name/cache     flags=display="Cache";wipeingui
+/efs        ext4    /dev/block/bootdevice/by-name/efs       flags=display="EFS";backup=1
+/modem      emmc    /dev/block/bootdevice/by-name/modem     flags=display="Modem";backup=1
+/mdm        emmc    /dev/block/bootdevice/by-name/mdm       flags=display="MDM";backup=1
+/preload    ext4    /dev/block/bootdevice/by-name/hidden    flags=display="Preload";backup=1
+/persist    ext4    /dev/block/bootdevice/by-name/persist   flags=display="Persist";backup=1
+/sdcard     vfat    /dev/block/mmcblk1p1                     flags=display="MicroSD";storage;wipeingui;removable
+/usb-otg    vfat    /dev/block/sda1                          flags=display="USB-OTG";storage;removable
