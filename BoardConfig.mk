@@ -6,20 +6,15 @@ DEVICE_PATH := device/samsung/philippe
 # Minimal manifest
 ALLOW_MISSING_DEPENDENCIES := true
 
-# Architecture (arm64 + arm 32-bit, Cortex-A53)
-TARGET_ARCH := arm64
+# Architecture: 32-bit ARM userspace on the stock arm64 3.10 kernel.
+# The stock kernel has CONFIG_COMPAT=y; a 32-bit recovery is much smaller than
+# the arm64 one (recovery partition is only 32MiB, stock kernel takes ~24MiB).
+TARGET_ARCH := arm
 TARGET_ARCH_VARIANT := armv8-a
-TARGET_CPU_ABI := arm64-v8a
-TARGET_CPU_ABI2 :=
-TARGET_CPU_VARIANT := generic
+TARGET_CPU_ABI := armeabi-v7a
+TARGET_CPU_ABI2 := armeabi
+TARGET_CPU_VARIANT := cortex-a53
 TARGET_CPU_VARIANT_RUNTIME := cortex-a53
-
-TARGET_2ND_ARCH := arm
-TARGET_2ND_ARCH_VARIANT := armv8-a
-TARGET_2ND_CPU_ABI := armeabi-v7a
-TARGET_2ND_CPU_ABI2 := armeabi
-TARGET_2ND_CPU_VARIANT := generic
-TARGET_2ND_CPU_VARIANT_RUNTIME := cortex-a53
 
 # Bootloader / platform
 TARGET_NO_BOOTLOADER := true
@@ -44,6 +39,10 @@ BOARD_KERNEL_PAGESIZE := 4096
 BOARD_KERNEL_CMDLINE := console=null androidboot.hardware=qcom user_debug=31 msm_rtb.filter=0x37 ehci-hcd.park=3 lpm_levels.sleep_disabled=1 boot_cpus=0-5 androidboot.bootdevice=f9824900.sdhci androidboot.selinux=permissive
 BOARD_MKBOOTIMG_ARGS := --kernel_offset 0x00008000 --ramdisk_offset 0x02200000 --tags_offset 0x02000000 --board SYSMAGIC000 --dt $(DEVICE_PATH)/prebuilt/dt.img
 
+# Recovery ramdisk compression: stock kernel has CONFIG_RD_LZMA=y (and RD_GZIP),
+# so use LZMA instead of gzip to squeeze into the 32MiB recovery partition.
+LZMA_RAMDISK_TARGETS := recovery
+
 # Recovery / fstab / filesystems
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/twrp.fstab
 TARGET_RECOVERY_PIXEL_FORMAT := "RGBX_8888"
@@ -64,4 +63,5 @@ TW_INCLUDE_CRYPTO := false
 
 # Misc
 TW_EXCLUDE_TWRPAPP := true
+TW_EXCLUDE_NANO := true
 TW_HAS_DOWNLOAD_MODE := true
