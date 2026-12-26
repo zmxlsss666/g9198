@@ -2,7 +2,7 @@
 # OrangeFox R11.1 (fox_10.0 / Android 10) build variables for SM-G9198 (philippe)
 #
 
-export TW_DEFAULT_LANGUAGE="zh_CN"
+export TW_DEFAULT_LANGUAGE="en"
 export LC_ALL="C"
 export ALLOW_MISSING_DEPENDENCIES=true
 export FOX_BUILD_DEVICE=philippe
